@@ -31,4 +31,13 @@ class UserViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
     }
+
+    fun removeUser(){
+        viewModelScope.launch {
+            dataStore.edit { prefs ->
+                prefs.remove(NAME)
+                prefs.remove(EMAIL)
+            }
+        }
+    }
 }

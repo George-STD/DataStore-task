@@ -2,6 +2,7 @@ package com.example.compose5
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -48,8 +49,15 @@ fun UserScreen(viewModel: UserViewModel = viewModel()) {
                 onValueChange = {emailInput = it},
                 label = {Text("Enter Email")}
             )
-            Button(onClick = {viewModel.saveUser(nameInput, emailInput)}) {
-                Text("Save")
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Button(onClick = {viewModel.saveUser(nameInput, emailInput)}) {
+                    Text("Save")
+                }
+                Button(onClick = {viewModel.removeUser()}) {
+                    Text("Remove")
+                }
             }
 
             Text("Saved Name: $name")
